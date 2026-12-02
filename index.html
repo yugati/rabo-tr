@@ -3,17 +3,175 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rabo</title>
+    <title>Rabo — Elektrik ve metal yapı malzemeleri</title>
+    <meta name="description" content="Kablo, kablo taşıma, pano ve şalt, ankraj ve gömülü metal, boru ve vana, askı-destek ürünleri. Projeni yükle, ihtiyaç listen sepete gelsin." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <style>
-      html, body { margin: 0; height: 100%; background: #000; }
-      body { display: grid; place-items: center; }
-      .logo { width: clamp(96px, 22vmin, 200px); height: auto; color: #fff; }
-    </style>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <svg class="logo" viewBox="-50 -50 100 100" role="img" aria-label="Rabo">
-      <path fill="currentColor" fill-rule="evenodd" d="M0 -50 A50 50 0 1 1 0 50 A50 50 0 1 1 0 -50 Z M0 -50 A50 50 0 0 0 50 0 A50 50 0 0 0 0 50 A50 50 0 0 0 -50 0 A50 50 0 0 0 0 -50 Z"/>
-    </svg>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="/" aria-label="Rabo ana sayfa">
+          <span class="brand-text">Rab</span>
+          <svg class="brand-mark" viewBox="-50 -50 100 100" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M0 -50 A50 50 0 1 1 0 50 A50 50 0 1 1 0 -50 Z M0 -50 A50 50 0 0 0 50 0 A50 50 0 0 0 0 50 A50 50 0 0 0 -50 0 A50 50 0 0 0 0 -50 Z"/>
+          </svg>
+        </a>
+
+        <form class="search" role="search" action="/ara" method="get">
+          <input type="search" name="q" placeholder="Ürün, kod veya standart ara — örn. NYY 4×16, ЗД-12" aria-label="Ürün ara" />
+          <button type="submit" class="btn btn-primary">Ara</button>
+        </form>
+
+        <nav class="header-links" aria-label="Hızlı bağlantılar">
+          <a href="/metraj">Metraj Aracı</a>
+          <a href="/muhendislik">Mühendislik</a>
+        </nav>
+
+        <a class="cart" href="/sepet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.3" fill="currentColor"/><circle cx="17" cy="19" r="1.3" fill="currentColor"/></svg>
+          <span>Sepet · <b id="cart-count">0</b></span>
+        </a>
+      </div>
+
+      <nav class="cat-nav" aria-label="Kategoriler">
+        <div class="container">
+          <a href="/kategori/kablo">Kablo</a>
+          <a href="/kategori/kablo-tasima">Kablo Taşıma</a>
+          <a href="/kategori/pano-salt">Pano &amp; Şalt</a>
+          <a href="/kategori/ankraj">Ankraj &amp; Gömülü Metal</a>
+          <a href="/kategori/boru-vana">Boru &amp; Vana</a>
+          <a href="/kategori/aski-destek">Askı-Destek</a>
+          <a href="/kategori/sarf">Sarf</a>
+          <a href="/kampanyalar" class="accent">Kampanyalar</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero-grid">
+        <div class="hero">
+          <p class="eyebrow">Yeni · Metraj aracı</p>
+          <h1>Projeni yükle,<br />ihtiyaç listen sepete gelsin.</h1>
+          <p class="lead">Plan ve kesitlerden kat bazlı metraj; her kalem katalog ürünüyle eşleşir, fiyatlı teklif anında hazır.</p>
+          <a class="btn btn-outline-light" href="/metraj">Ücretsiz dene</a>
+        </div>
+
+        <aside class="side-cards">
+          <article class="card">
+            <p class="card-kicker">Kurumsal hesap</p>
+            <h2>Proje bazlı cari, toplu sipariş, vadeli ödeme</h2>
+            <a class="link" href="/kurumsal">Başvur →</a>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Teknik destek</p>
+            <h2>Şartnameye uygun ürün seçimi, mühendis onaylı</h2>
+            <a class="link" href="/muhendislik">Görüş →</a>
+          </article>
+        </aside>
+      </section>
+
+      <section class="products">
+        <div class="section-head">
+          <h2>Çok satan ürünler</h2>
+          <a class="link" href="/cok-satanlar">Tümünü gör →</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product">
+            <div class="thumb">[Ürün görseli]</div>
+            <p class="meta">NYY · 0,6/1 kV</p>
+            <h3>NYY 4×16 mm² Bakır Kablo</h3>
+            <p class="stock in">Stokta · VK belgeli</p>
+            <div class="price-row">
+              <span class="price">[FİYAT]<small>/m</small></span>
+              <button class="add" type="button" aria-label="Sepete ekle">+</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="thumb">[Ürün görseli]</div>
+            <p class="meta">Sıcak daldırma galvaniz</p>
+            <h3>Kablo Tavası 200×60 mm, 3 m</h3>
+            <p class="stock in">Stokta</p>
+            <div class="price-row">
+              <span class="price">[FİYAT]<small>/ad</small></span>
+              <button class="add" type="button" aria-label="Sepete ekle">+</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="thumb">[Ürün görseli]</div>
+            <p class="meta">Gömülü metal · ЗД</p>
+            <h3>Ankraj Plakası ЗД-12, 200×200×10</h3>
+            <p class="stock made">Siparişle üretim · 7 gün</p>
+            <div class="price-row">
+              <span class="price">[FİYAT]<small>/ad</small></span>
+              <button class="add" type="button" aria-label="Sepete ekle">+</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="thumb">[Ürün görseli]</div>
+            <p class="meta">Askı-destek</p>
+            <h3>Çelik Konsol L50×5, 400 mm</h3>
+            <p class="stock in">Stokta</p>
+            <div class="price-row">
+              <span class="price">[FİYAT]<small>/ad</small></span>
+              <button class="add" type="button" aria-label="Sepete ekle">+</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card howto">
+        <div class="howto-text">
+          <h2>Metraj aracı nasıl çalışır?</h2>
+          <p>PDF veya DWG projenizi yükleyin; sistem ve kat seçin. Çıkan liste Türkçe–Rusça başlıklı Excel olarak iner ve tek tıkla sepete dönüşür.</p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="/metraj">Dosya yükle</a>
+            <a class="btn btn-outline" href="/metraj/ornek">Örnek çıktı</a>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="num">1</span><b>Yükle</b><small>PDF / DWG</small></li>
+          <li><span class="num">2</span><b>Seç</b><small>Sistem × kat</small></li>
+          <li><span class="num">3</span><b>Sipariş</b><small>Excel + sepet</small></li>
+        </ol>
+      </section>
+
+      <section class="info-grid">
+        <article class="card">
+          <h3>Kablo cetveli &amp; şartname</h3>
+          <p>KKS kodlu sistem listeleri, TR / RU / EN.</p>
+        </article>
+        <article class="card">
+          <h3>İmalat çizimi &amp; atölye</h3>
+          <p>Özel gömülü parça ve çelik konstrüksiyon üretimi.</p>
+        </article>
+        <article class="card">
+          <h3>Giriş kontrol (VK) dosyası</h3>
+          <p>Sertifika, pasaport ve test raporları siparişle birlikte.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <a class="brand small" href="/" aria-label="Rabo">
+          <span class="brand-text">Rab</span>
+          <svg class="brand-mark" viewBox="-50 -50 100 100" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M0 -50 A50 50 0 1 1 0 50 A50 50 0 1 1 0 -50 Z M0 -50 A50 50 0 0 0 50 0 A50 50 0 0 0 0 50 A50 50 0 0 0 -50 0 A50 50 0 0 0 0 -50 Z"/>
+          </svg>
+        </a>
+        <nav class="footer-links" aria-label="İletişim">
+          <a href="https://rabo.tr">rabo.tr</a>
+          <a href="#">[e-posta]</a>
+          <a href="#">[telefon]</a>
+          <span>Mersin, Türkiye</span>
+        </nav>
+        <p class="copy">© 2026 Rabo</p>
+      </div>
+    </footer>
   </body>
 </html>
