@@ -48,15 +48,15 @@ button { font: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
-  padding-top: clamp(64px, 16vh, 160px);
+  gap: 28px;
+  padding-top: clamp(56px, 14vh, 140px);
 }
 
 .brand { display: inline-flex; align-items: center; line-height: 0; color: #fff; }
 .brand svg {
-  height: 36px;
+  height: clamp(56px, 7vw, 84px);
   width: auto;
-  filter: drop-shadow(0 8px 18px rgba(8, 20, 90, .45));
+  filter: drop-shadow(0 10px 22px rgba(8, 20, 90, .45));
 }
 .brand.small { color: var(--ink); }
 .brand.small img { height: 17px; width: auto; }
@@ -177,7 +177,7 @@ button { font: inherit; }
 
 @media (max-width: 600px) {
   .top { padding-top: clamp(40px, 10vh, 80px); }
-  .brand svg { height: 28px; }
+  .brand svg { height: 48px; }
   .search { height: 40px; }
   .middle { padding: 36px 0 48px; }
   .footer-row { justify-content: center; text-align: center; }
