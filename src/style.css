@@ -120,18 +120,10 @@ button { font: inherit; }
   padding: 48px 0 64px;
 }
 
-.eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  opacity: .85;
-  margin-bottom: 14px;
-}
 .middle h1 {
-  font-size: clamp(30px, 4.4vw, 52px);
+  font-size: clamp(26px, 3.5vw, 42px);
   font-weight: 800;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .lead {
   max-width: 520px;
@@ -154,10 +146,14 @@ button { font: inherit; }
   transition: background .15s, color .15s, border-color .15s;
 }
 .btn-outline-light {
+  padding: 13px 30px;
+  font-size: 15px;
+  border-width: 1.5px;
+  border-radius: 8px;
   background: transparent;
   color: #fff;
   border-color: rgba(255, 255, 255, .85);
-  box-shadow: 0 10px 24px -8px rgba(8, 20, 90, .45);
+  box-shadow: 0 12px 28px -8px rgba(8, 20, 90, .45);
 }
 .btn-outline-light:hover { background: #fff; color: var(--blue); }
 
