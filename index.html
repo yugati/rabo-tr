@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rabo</title>
-    <style>html, body { margin: 0; height: 100%; background: #000; }</style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      body { display: grid; place-items: center; }
+      .logo { width: clamp(96px, 22vmin, 200px); height: auto; color: #fff; }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <svg class="logo" viewBox="-50 -50 100 100" role="img" aria-label="Rabo">
+      <path fill="currentColor" fill-rule="evenodd" d="M0 -50 A50 50 0 1 1 0 50 A50 50 0 1 1 0 -50 Z M0 -50 A50 50 0 0 0 50 0 A50 50 0 0 0 0 50 A50 50 0 0 0 -50 0 A50 50 0 0 0 0 -50 Z"/>
+    </svg>
+  </body>
 </html>
