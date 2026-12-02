@@ -10,7 +10,7 @@
 //   off-color    Sönük hücre rengi. Varsayılan #262626
 //   color        Ana renk. Varsayılan #f4f4f2
 //   accent       Vurgu rengi. Varsayılan #e4111b
-//   bg           Panel arka planı. Varsayılan #151515
+//   bg           Panel arka planı. Varsayılan #151515. "none" çerçeveyi kaldırır
 //   glow         Yanan hücrelere ışıma ekle
 //   animate      Açılış sırası ve kırpışma
 //   hint-size    "genişlik,yükseklik": çizim öncesi yer tutucu boyut, sayfa zıplamasın
@@ -29,6 +29,7 @@ const STYLE = `
     background: var(--bg);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -30px rgba(0,0,0,.9);
   }
+  .panel.bare { background: none; box-shadow: none; padding: 0; }
   .cell { width: 100%; height: 100%; display: block; overflow: visible; }
   .cell path, .cell rect { fill: currentColor; }
   .off { color: var(--off); }
@@ -162,8 +163,12 @@ export class PixelMark extends HTMLElement {
     if (this.#flag("glow")) panel.classList.add("glow");
     if (animate) panel.classList.add("animate");
 
+    // bg="none": çerçevesiz, yalnızca noktalar
+    const bare = (this.getAttribute("bg") || "") === "none";
+    if (bare) panel.classList.add("bare");
+
     // Hücre boyutu: panel genişliğinden dolgu ve boşluklar düşülerek bulunur
-    const pad = 0.22;
+    const pad = bare ? 0 : 0.22;
     const unit = `calc(${size} / (${cols} + 2 * ${pad}))`;
     panel.style.width = size;
     panel.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
