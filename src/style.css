@@ -37,21 +37,9 @@ button { font: inherit; }
 }
 
 /* Marka */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  color: var(--ink);
-  line-height: 1;
-}
-.brand-text {
-  font-weight: 800;
-  font-size: 28px;
-  letter-spacing: -0.04em;
-}
-.brand-mark { width: 24px; height: 24px; margin-top: 3px; }
-.brand.small .brand-text { font-size: 22px; }
-.brand.small .brand-mark { width: 19px; height: 19px; margin-top: 2px; }
+.brand { display: inline-flex; align-items: center; line-height: 0; }
+.brand img { height: 26px; width: auto; }
+.brand.small img { height: 20px; }
 
 /* Üst bar */
 .site-header { border-bottom: 1px solid var(--line); background: #fff; }
